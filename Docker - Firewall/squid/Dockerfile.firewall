@@ -1,0 +1,25 @@
+FROM ubuntu:latest
+
+# Atualizando pacotes e instalando Squid e iptables
+RUN apt update && apt install -y squid iptables iproute2 && \
+    apt clean && rm -rf /var/lib/apt/lists/*
+
+# Copiando a configuração do Squid
+COPY squid.conf /etc/squid/squid.conf
+
+# Copiando o script para dentro do container
+COPY regras_iptables.sh /usr/local/bin/regras_iptables.sh
+
+# Garantindo permissões de execução
+RUN chmod +x /usr/local/bin/regras_iptables.sh && \
+    chown root:root /usr/local/bin/regras_iptables.sh
+# Expondo a porta do Squid
+EXPOSE 3128
+
+# Configurando fuso horário
+ENV TZ=Etc/UTC
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/t>
+# Comando para rodar o Squid com as regras do iptables
+CMD [ "sh", "-c", "chmod +x /usr/local/bin/regras_iptables.sh && /usr/l>
+
+

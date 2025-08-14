@@ -1,0 +1,10 @@
+FROM ubuntu:latest
+
+# Atualizando pacotes e instalando ferramentas para teste do trabalho
+RUN apt update && apt install -y curl iputils-ping && \
+    apt clean && rm -rf /var/lib/apt/lists/*
+
+# Vou manter o container ativo
+CMD ["curl", "-I", "http://example.com"]
+
+

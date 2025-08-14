@@ -1,0 +1,28 @@
+services:
+  firewall:
+    build:
+      context: .
+      dockerfile: Dockerfile.firewall
+    networks:
+      - nat
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "3128:3128"
+
+  cliente:
+    build:
+      context: .
+      dockerfile: Dockerfile.cliente
+    networks:
+      - nat  # Mesma rede do firewall
+    depends_on:
+      - firewall
+    environment:
+      - http_proxy=http://<firewall_ip>:3128
+      - https_proxy=http://firewall_ip>:3128
+    command: ["curl", "-I", "http://example.com"]
+
+networks:
+  nat:
+    driver: bridge
